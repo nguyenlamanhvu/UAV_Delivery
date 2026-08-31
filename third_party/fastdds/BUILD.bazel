@@ -1,0 +1,18 @@
+load(":defs.bzl", "bool_flag")
+
+package(default_visibility = ["//visibility:public"])
+
+bool_flag(
+    name = "use_fastdds",
+    build_setting_default = False,
+)
+
+config_setting(
+    name = "with_fastdds",
+    flag_values = {":use_fastdds": "true"},
+)
+
+config_setting(
+    name = "without_fastdds",
+    flag_values = {":use_fastdds": "false"},
+)

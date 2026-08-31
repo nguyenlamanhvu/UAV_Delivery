@@ -1,0 +1,51 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "fastdds_common",
+    hdrs = [
+        "fastdds/domain_id.h",
+        "fastdds/qos_config.h",
+        "fastdds/ros2_topic.h",
+        "fastdds/subscriber_base.h",
+        "fastdds/publisher_base.h",
+    ],
+    deps = ["@fastdds_system//:fastdds"],
+)
+
+cc_library(
+    name = "fastdds_ros2_topic_data_type",
+    hdrs = ["fastdds/ros2_topic_data_type.h"],
+    deps = [
+        ":fastdds_common",
+        "@fastdds_system//:fastdds",
+    ],
+)
+
+cc_library(
+    name = "fastdds_pubsub",
+    hdrs = [
+        "fastdds/ros2_subscriber.h",
+        "fastdds/ros2_publisher.h",
+    ],
+    deps = [
+        ":fastdds_common",
+        ":fastdds_ros2_topic_data_type",
+        "@fastdds_system//:fastdds",
+    ],
+)
+
+cc_library(
+    name = "quadrotor_state_subscriber",
+    srcs = ["fastdds/quadrotor_state_subscriber.cc"],
+    hdrs = [
+        "fastdds/quadrotor_state_subscriber.h",
+        "fastdds/quadrotor_state_type_support.h",
+    ],
+    deps = [
+        ":fastdds_pubsub",
+        "@fastdds_system//:fastdds",
+    ],
+)
+

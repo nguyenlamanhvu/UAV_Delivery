@@ -63,6 +63,7 @@ now combines:
 - [Debug GUI Overview](docs/Debug_gui.md)
 - [Tuning, Pre-Run & System Identification](docs/Tuning_and_PreRun.md)
 - [Full Control Architecture: SE(3), NMPC & Wind Model](docs/Architecture_SE3_NMPC_Wind.md)
+- [FastDDS and ROS 2 Setup](docs/FastDDS_Setup.md)
 
 ## Build
 
@@ -79,6 +80,15 @@ bazel --batch build --jobs=12 \
 ```
 
 The repo uses Drake v1.51.1 through Bzlmod in `MODULE.bazel`.
+
+Optional FastDDS / ROS 2 prerequisite wiring is available through:
+
+```bash
+bazel --config=fastdds query //...
+bazel --config=no_fastdds query //...
+```
+
+See [docs/FastDDS_Setup.md](docs/FastDDS_Setup.md) for the repo-local `third_party/fastdds` module, `/home/vunguyen/thesis_ws/ros2_ws` `ROS2_INTERFACES_DIR` setting, `ros2_common_interface`, `quadrotor_msgs/QuadrotorState`, `ROS_DISTRO`, and `fastddsgen` setup.
 
 If you have another Drake install in `LD_LIBRARY_PATH`, prefer running with:
 
@@ -257,3 +267,8 @@ Graphviz `dot` is unavailable, the code still writes a `.dot` file.
 Copyright 2026 Nguyen Lam Anh Vu.
 
 Licensed under the Apache License, Version 2.0. See `LICENSE`.
+
+
+## Optional Fast DDS infrastructure
+
+Start with the complete [Fast DDS environment setup guide](FastDDS.md). It covers prerequisites, `ros2_common_interface`, environment variables, message generation, Bazel commands, verification, and troubleshooting.

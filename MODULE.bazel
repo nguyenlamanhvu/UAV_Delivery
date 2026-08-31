@@ -10,6 +10,8 @@ bazel_dep(name = "googletest", version = "1.14.0", repo_name = "com_google_googl
 bazel_dep(name = "imgui", version = "1.92.6-docking.bcr.1")
 bazel_dep(name = "implot", version = "0.17")
 bazel_dep(name = "glfw", version = "3.4.0.bcr.3")
+
+
 system_pkg_config_repository = use_repo_rule(
     "//tools/workspace:pkg_config_repository.bzl",
     "system_pkg_config_repository",
@@ -68,4 +70,8 @@ archive_override(
 gstreamer = use_extension("//:gstreamer.bzl", "gstreamer_extension")
 use_repo(gstreamer, "gstreamer")
 
-
+fastdds = use_extension(
+    "//third_party/fastdds:repository.bzl",
+    "fastdds_extension",
+)
+use_repo(fastdds, "fastdds_system")

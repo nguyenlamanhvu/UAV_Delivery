@@ -23,3 +23,6 @@ drake_env/
 cam_venv/
 tmp/
 MODULE.bazel.lock
+third_party/fastdds/src/
+third_party/fastdds/doc/
+third_party/fastdds/java/

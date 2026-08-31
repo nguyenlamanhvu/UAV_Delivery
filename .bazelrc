@@ -4,6 +4,48 @@ build --host_cxxopt=-std=c++20
 build --action_env=PATH=/usr/bin:/bin
 build --action_env=LD_LIBRARY_PATH=
 
+# Optional FastDDS / ROS 2 transport profile.
+build:fastdds --//third_party/fastdds:use_fastdds=true
+build:no_fastdds --//third_party/fastdds:use_fastdds=false
+query:fastdds --//third_party/fastdds:use_fastdds=true
+query:no_fastdds --//third_party/fastdds:use_fastdds=false
+cquery:fastdds --//third_party/fastdds:use_fastdds=true
+cquery:no_fastdds --//third_party/fastdds:use_fastdds=false
+#
+# This forwards only environment variable names from the caller shell so the
+# repo stays machine-portable and does not encode user-specific absolute paths.
+build:fastdds --repo_env=ROS_DISTRO
+build:fastdds --repo_env=ROS2_INTERFACES_DIR
+build:fastdds --repo_env=AMENT_PREFIX_PATH
+build:fastdds --repo_env=CMAKE_PREFIX_PATH
+build:fastdds --repo_env=COLCON_PREFIX_PATH
+build:fastdds --action_env=ROS_DISTRO
+build:fastdds --action_env=ROS2_INTERFACES_DIR
+build:fastdds --action_env=AMENT_PREFIX_PATH
+build:fastdds --action_env=CMAKE_PREFIX_PATH
+build:fastdds --action_env=COLCON_PREFIX_PATH
+
+build:no_fastdds --repo_env=ROS_DISTRO=
+build:no_fastdds --repo_env=ROS2_INTERFACES_DIR=
+build:no_fastdds --repo_env=AMENT_PREFIX_PATH=
+build:no_fastdds --repo_env=CMAKE_PREFIX_PATH=
+build:no_fastdds --repo_env=COLCON_PREFIX_PATH=
+build:no_fastdds --action_env=ROS_DISTRO=
+build:no_fastdds --action_env=ROS2_INTERFACES_DIR=
+build:no_fastdds --action_env=AMENT_PREFIX_PATH=
+build:no_fastdds --action_env=CMAKE_PREFIX_PATH=
+build:no_fastdds --action_env=COLCON_PREFIX_PATH=
+
+query:fastdds --repo_env=ROS_DISTRO
+query:fastdds --repo_env=ROS2_INTERFACES_DIR
+query:no_fastdds --repo_env=ROS_DISTRO=
+query:no_fastdds --repo_env=ROS2_INTERFACES_DIR=
+
+cquery:fastdds --repo_env=ROS_DISTRO
+cquery:fastdds --repo_env=ROS2_INTERFACES_DIR
+cquery:no_fastdds --repo_env=ROS_DISTRO=
+cquery:no_fastdds --repo_env=ROS2_INTERFACES_DIR=
+
 # Release build profile
 build:release -c opt
 build:release --copt=-march=native
