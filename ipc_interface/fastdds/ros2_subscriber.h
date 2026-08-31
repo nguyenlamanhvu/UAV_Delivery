@@ -15,12 +15,11 @@
 #include "ipc_interface/fastdds/domain_id.h"
 #include "ipc_interface/fastdds/qos_config.h"
 #include "ipc_interface/fastdds/ros2_topic.h"
-#include "ipc_interface/fastdds/ros2_topic_data_type.h"
 #include "ipc_interface/fastdds/subscriber_base.h"
 
 namespace ipc_interface {
 
-template <class Message>
+template <class Message, class PubSubType>
 class FastDdsSubscriber final : public SubscriberBase<Message> {
  public:
   using Callback = typename SubscriberBase<Message>::Callback;
@@ -43,7 +42,7 @@ class FastDdsSubscriber final : public SubscriberBase<Message> {
       *error = "Failed to create FastDDS participant";
       return false;
     }
-    type_ = eprosima::fastdds::dds::TypeSupport(new Ros2TopicDataType<Message>());
+    type_ = eprosima::fastdds::dds::TypeSupport(new PubSubType());
     if (type_.register_type(participant_) != ReturnCode_t::RETCODE_OK) {
       *error = "Failed to register FastDDS message type";
       return false;

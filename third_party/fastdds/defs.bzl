@@ -21,10 +21,11 @@ def _fastdds_idl_impl(ctx):
     if not workspace:
         fail("ROS2_INTERFACES_DIR must point to the ROS 2 workspace root")
 
-    source = "%s/install/%s/share/%s/msg/%s.idl" % (
+    source = "%s/install/%s/share/%s/%s/%s.idl" % (
         workspace,
         ctx.attr.package_name,
         ctx.attr.package_name,
+        ctx.attr.subfolder,
         ctx.attr.message_name,
     )
     command = """
@@ -78,16 +79,19 @@ _fastdds_idl_gen = rule(
     attrs = {
         "package_name": attr.string(mandatory = True),
         "message_name": attr.string(mandatory = True),
+        "subfolder": attr.string(default = "msg"),
     },
 )
 
 
-def fastdds_idl_library(name, package_name, message_name, **kwargs):
+def fastdds_idl_library(name, package_name, message_name, subfolder = "msg", **kwargs):
+    """Generate Fast DDS message, getter/setter, and PubSub C++ code from installed ROS 2 IDL."""
     generated = name + "_generated"
     _fastdds_idl_gen(
         name = generated,
         package_name = package_name,
         message_name = message_name,
+        subfolder = subfolder,
     )
     cc_library(
         name = name,

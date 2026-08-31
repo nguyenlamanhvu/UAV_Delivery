@@ -8,16 +8,16 @@
 #include <fastdds/dds/publisher/DataWriter.hpp>
 #include <fastdds/dds/publisher/Publisher.hpp>
 #include <fastdds/dds/topic/Topic.hpp>
+#include <fastdds/dds/topic/TypeSupport.hpp>
 
 #include "ipc_interface/fastdds/domain_id.h"
 #include "ipc_interface/fastdds/publisher_base.h"
 #include "ipc_interface/fastdds/qos_config.h"
 #include "ipc_interface/fastdds/ros2_topic.h"
-#include "ipc_interface/fastdds/ros2_topic_data_type.h"
 
 namespace ipc_interface {
 
-template <class Message>
+template <class Message, class PubSubType>
 class FastDdsPublisher final : public PublisherBase<Message> {
  public:
   explicit FastDdsPublisher(FastDdsQosConfig config) : config_(std::move(config)) {}
@@ -38,8 +38,8 @@ class FastDdsPublisher final : public PublisherBase<Message> {
       *error = "Failed to create FastDDS participant";
       return false;
     }
-    type_ = std::make_shared<Ros2TopicDataType<Message>>();
-    if (participant_->register_type(type_.get()) != ReturnCode_t::RETCODE_OK) {
+    type_ = eprosima::fastdds::dds::TypeSupport(new PubSubType());
+    if (type_.register_type(participant_) != ReturnCode_t::RETCODE_OK) {
       *error = "Failed to register FastDDS message type";
       return false;
     }
@@ -48,7 +48,7 @@ class FastDdsPublisher final : public PublisherBase<Message> {
       *error = "Failed to create FastDDS publisher";
       return false;
     }
-    topic_ = participant_->create_topic(ToFastDdsTopic(config_.topic), type_->getName(), TOPIC_QOS_DEFAULT);
+    topic_ = participant_->create_topic(ToFastDdsTopic(config_.topic), type_.get_type_name(), TOPIC_QOS_DEFAULT);
     if (topic_ == nullptr) {
       *error = "Failed to create FastDDS topic " + ToFastDdsTopic(config_.topic);
       return false;
@@ -82,7 +82,7 @@ class FastDdsPublisher final : public PublisherBase<Message> {
   eprosima::fastdds::dds::Publisher* publisher_{nullptr};
   eprosima::fastdds::dds::Topic* topic_{nullptr};
   eprosima::fastdds::dds::DataWriter* writer_{nullptr};
-  std::shared_ptr<Ros2TopicDataType<Message>> type_;
+  eprosima::fastdds::dds::TypeSupport type_{nullptr};
 };
 
 }  // namespace ipc_interface
